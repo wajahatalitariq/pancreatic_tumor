@@ -51,3 +51,12 @@ python run_evaluation_pipeline.py
 
 Key verified ledger written to `CLEAN_DATASET/outputs/`:
 - `comprehensive_revision_results.json` — Complete JSON ledger containing Regime A, Regime B (`source_group 1`), and Regime C (OOD) benchmark metrics, Stage 1 control comparisons, 5-seed HHO feature counts & Jaccard stability, ordered 5-block CV metrics, slice & moving-block (`L = 10`) bootstrap CIs, Bayes screening PPV estimates, internal `85/15` hyperparameter grid results, and exact McNemar + DeLong + Holm-Bonferroni hypothesis tests.
+
+## Confounding Audits, Calibration, and Prescriptive Robustness Suite (`revision_audits/`)
+
+Additional reproducible experiments addressing peer-review questions on provenance, near-duplicate leakage, OOD calibration, medical-domain pretraining, domain generalization, and spatial/channel interpretability:
+
+1. `revision_audits/run_step2_audits.py` — Source-group provenance profiling, MD5/dHash/pHash/SSIM/cosine near-duplicate cross-boundary audit, and exact Stage 1 Harris keypoint & Delaunay mesh counts (`results/step2_audit_results.json`).
+2. `revision_audits/run_step3_calibration.py` — 15-bin ECE, Brier score, reliability diagrams, leak-free Source-1 validation temperature/Platt scaling, and diagnostic OOD threshold sweeps (`results/step3_calibration_results.json`).
+3. `revision_audits/run_step4_remedies_and_medical.py` — Medical-domain encoders (`Lab-Rasool/RadImageNet` ResNet-50, `microsoft/rad-dino` ViT-B/14), per-slice Z-score & `[P5, P95]` intensity controls, causality-inspired GIN augmentation, unsupervised CORAL covariance alignment, and 180-degree vertical-flip orientation-shortcut testing (`results/step4_remedies_medical_results.json`).
+4. `revision_audits/run_step5_gradcam_and_channels.py` — Swin-V2 Stage-4 Grad-CAM peripheral saliency audit (120 balanced slices) and 5-seed HHO/L1/MI channel-confounder Spearman correlation analysis (`results/step5_interpretability_results.json`).
